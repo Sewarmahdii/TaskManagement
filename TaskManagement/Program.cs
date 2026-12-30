@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using TaskManagement.DbContexts;
 
 namespace TaskManagement
 {
@@ -10,6 +12,9 @@ namespace TaskManagement
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddDbContext<TaskManagementContext>(options =>
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
